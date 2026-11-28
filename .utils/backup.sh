@@ -36,10 +36,16 @@ PREVIOUS=$(ls -d "$BASE/$NAME".[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]-[0-9][0-
 if [ -n "$PREVIOUS" ]; then
     echo "📁 Backing up '$NAME' from '$SOURCE'"
     echo "🔗 Hardlinking from: $(basename $PREVIOUS)"
-    rsync -aAXi --stats --checksum --link-dest="$PREVIOUS" --numeric-ids "$SOURCE/" "$TEMP"
+    # -a (archive): Preserves permissions, ownership, timestamps, symlinks, and recurses into folders.
+    # -A (ACLs): Preserves Access Control Lists.
+    # -X (xattrs): Preserves extended attributes.
+    # -i (itemize-changes): Outputs a summary of what changed for each file.
+    # -H tracks the source inodes and keeps existing hard links to save space.
+    # --link-dest hardlink to previous backups.
+    rsync -aAXiH --stats --checksum --link-dest="$PREVIOUS" --numeric-ids "$SOURCE/" "$TEMP"
 else
     echo "📁 First backup of '$NAME' from '$SOURCE'"
-    rsync -aAXi --stats --checksum --numeric-ids "$SOURCE/" "$TEMP"
+    rsync -aAXiH --stats --checksum --numeric-ids "$SOURCE/" "$TEMP"
 fi
 
 # Only rename if rsync succeeded
