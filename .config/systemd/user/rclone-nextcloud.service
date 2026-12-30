@@ -1,0 +1,22 @@
+[Unit]
+Description=Rclone Mount for Nextcloud
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=notify
+ExecStartPre=/usr/bin/mkdir -p %h/nextcloud
+ExecStart=/usr/bin/rclone mount nextcloud: %h/nextcloud \
+  --vfs-cache-mode full \
+  --vfs-cache-max-size 10G \
+  --vfs-read-chunk-size 32M \
+  --dir-cache-time 1h \
+  --transfers 8 \
+  --rc \
+  --rc-addr 127.0.0.1:5572
+ExecStop=/usr/bin/fusermount3 -u %h/nextcloud
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=default.target
