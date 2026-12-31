@@ -10,11 +10,11 @@ set -b
 
 set -o vi
 
-source .PS1
+source ~/.PS1
 
 alias ls='ls --color=auto'
 alias l='ls --color=auto -alrt'
-source .aliases
+source ~/.aliases
 
 eval "`dircolors -b $HOME/.dir_colors`"
 
