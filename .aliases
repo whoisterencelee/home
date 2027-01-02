@@ -1,9 +1,11 @@
 # Nextcloud Rclone Mount Shortcuts
+alias nextcloud-pull='rclone rc --rc-addr 127.0.0.1:5572 vfs/refresh dir="$(realpath --relative-to="$HOME/nextcloud" "$PWD" | sed "s/^\.$//")"'
+alias nextcloud-push='rclone rc --rc-addr 127.0.0.1:5572 vfs/refresh dir="$(realpath --relative-to="$HOME/nextcloud" "$PWD" | sed "s/^\.$//")"'
+alias nextcloud-status='systemctl --user status rclone-nextcloud.service'
 alias nextcloud-up='systemctl --user start rclone-nextcloud.service'
 alias nextcloud-down='systemctl --user stop rclone-nextcloud.service'
 alias nextcloud-restart='systemctl --user restart rclone-nextcloud.service'
-alias nextcloud-status='systemctl --user status rclone-nextcloud.service'
 alias nextcloud-logs='journalctl --user -u rclone-nextcloud.service -n 30 --no-pager'
-alias nextcloud-refresh='rclone rc --rc-addr 127.0.0.1:5572 vfs/refresh recursive=true'
+alias nextcloud-sync='rclone rc --rc-addr 127.0.0.1:5572 vfs/refresh recursive=true'
 alias nextcloud-stats='rclone rc --rc-addr 127.0.0.1:5572 core/stats'
 alias nextcloud-cache='du -sh ~/.cache/rclone'
